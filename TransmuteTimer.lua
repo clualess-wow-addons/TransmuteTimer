@@ -246,14 +246,17 @@ local function InitDropdown(_, level)
     if not level then return end
     local current = TransmuteTimerDB.selectedSpellID
     for _, id in ipairs(TRANSMUTE_SPELLS) do
-        local name = GetSpellName(id) or ("Spell " .. id)
-        local known = IsTransmuteKnown(id)
-        local info = UIDropDownMenu_CreateInfo()
-        info.text = known and name or (name .. "  |cff808080(not learned)|r")
-        info.icon = GetTransmuteIcon(id)
-        info.checked = (current == id)
-        info.func = function() SetSelectedTransmute(id) end
-        UIDropDownMenu_AddButton(info, level)
+        -- a transmute this client doesn't have (Legionite outside WoW: Forever) has no name: leave it out
+        local name = GetSpellName(id)
+        if name then
+            local known = IsTransmuteKnown(id)
+            local info = UIDropDownMenu_CreateInfo()
+            info.text = known and name or (name .. "  |cff808080(not learned)|r")
+            info.icon = GetTransmuteIcon(id)
+            info.checked = (current == id)
+            info.func = function() SetSelectedTransmute(id) end
+            UIDropDownMenu_AddButton(info, level)
+        end
     end
 end
 
