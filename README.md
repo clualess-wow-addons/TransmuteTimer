@@ -1,4 +1,4 @@
-# TransmuteTimer
+# Clualess Transmute Timer
 
 A tiny World of Warcraft Classic Era addon for alchemists. Shows your shared transmute cooldown on screen and lets you craft any transmute with one click.
 

@@ -1,5 +1,5 @@
 ## Interface: 11500, 11501, 11502, 11503, 11504, 11505, 11506, 11507, 11508, 11509
-## Title: TransmuteTimer
+## Title: Clualess Transmute Timer
 ## Notes: Small movable timer for the shared Alchemy transmute cooldown.
 ## Author: pankotsias
 ## Version: @project-version@

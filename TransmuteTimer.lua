@@ -173,11 +173,11 @@ end
 local function CraftTransmute(spellID)
     local targetName = GetSpellInfo(spellID)
     if not targetName then
-        print("|cff33ff99TransmuteTimer|r: unknown spell.")
+        print("|cff33ff99Transmute Timer|r: unknown spell.")
         return
     end
     if not GetNumTradeSkills or GetNumTradeSkills() == 0 then
-        print("|cff33ff99TransmuteTimer|r: open your Alchemy window first, then click again to craft " .. targetName .. ".")
+        print("|cff33ff99Transmute Timer|r: open your Alchemy window first, then click again to craft " .. targetName .. ".")
         return
     end
     for i = 1, GetNumTradeSkills() do
@@ -187,7 +187,7 @@ local function CraftTransmute(spellID)
             return
         end
     end
-    print("|cff33ff99TransmuteTimer|r: '" .. targetName .. "' not found in your Alchemy recipe list. Are you sure it's learned?")
+    print("|cff33ff99Transmute Timer|r: '" .. targetName .. "' not found in your Alchemy recipe list. Are you sure it's learned?")
 end
 
 local function InitDropdown(_, level)
@@ -263,7 +263,7 @@ local function CreateFrame_TT()
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         local id = CurrentSpellID()
         local name = id and GetSpellInfo(id) or "(none)"
-        GameTooltip:AddLine("TransmuteTimer")
+        GameTooltip:AddLine("Transmute Timer")
         GameTooltip:AddLine("Selected: " .. name, 1, 1, 1)
         GameTooltip:AddLine("Left-click: craft", 0.7, 0.7, 0.7)
         GameTooltip:AddLine("Right-click: choose transmute", 0.7, 0.7, 0.7)
@@ -286,12 +286,12 @@ local function HandleSlash(msg)
         TransmuteTimerDB.x = DEFAULTS.x
         TransmuteTimerDB.y = DEFAULTS.y
         ApplyPosition()
-        print("|cff33ff99TransmuteTimer|r: position reset.")
+        print("|cff33ff99Transmute Timer|r: position reset.")
         return
     end
     TransmuteTimerDB.shown = not TransmuteTimerDB.shown
     RefreshVisibility()
-    print("|cff33ff99TransmuteTimer|r: " .. (TransmuteTimerDB.shown and "shown" or "hidden") .. ". Use '/tmt reset' to reset position.")
+    print("|cff33ff99Transmute Timer|r: " .. (TransmuteTimerDB.shown and "shown" or "hidden") .. ". Use '/tmt reset' to reset position.")
 end
 
 local loader = CreateFrame("Frame")
@@ -310,7 +310,7 @@ loader:SetScript("OnEvent", function(_, event, arg1)
         if event == "PLAYER_LOGIN" then
             -- print() skips the client's {square}->icon chat substitution, so apply it ourselves
             C_Timer.After(3, function()
-                print(C_ChatInfo.ReplaceIconAndGroupExpressions("{square} |cffffd200TransmuteTimer:|r |cff69ccf0Found a bug? Report it on GitHub (PRs welcome) - github.com/clualess-wow-addons/TransmuteTimer|r"))
+                print(C_ChatInfo.ReplaceIconAndGroupExpressions("{square} |cffffd200Transmute Timer:|r |cff69ccf0Found a bug? Report it on GitHub (PRs welcome) - github.com/clualess-wow-addons/TransmuteTimer|r"))
             end)
         end
         if not TransmuteTimerDB.selectedSpellID then
